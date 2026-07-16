@@ -1,0 +1,38 @@
+name: telemux
+description: Android tmux client with explicit SSH-only destinations.
+publish_to: 'none'
+
+version: 1.0.11+13
+
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+  flutter: '>=3.44.0'
+
+dependencies:
+  cryptography: 2.9.0
+  dartssh2: 2.18.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 3.1.0
+  flutter_secure_storage: 10.0.0
+  shared_preferences: 2.5.4
+  xterm: 4.0.0
+
+dev_dependencies:
+  fake_async: ^1.3.1
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: 6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+# App launcher icon. Regenerate after changing the source art in assets/icon/:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  min_sdk_android: 30

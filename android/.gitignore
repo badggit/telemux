@@ -1,0 +1,14 @@
+gradle-wrapper.jar
+/gradle/wrapper/gradle-wrapper.properties
+/.gradle
+/captures/
+/gradlew
+/gradlew.bat
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+*.iml
+
+key.properties
+**/*.keystore
+**/*.jks
