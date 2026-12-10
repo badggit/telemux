@@ -5,6 +5,9 @@ Browse and control tmux sessions, windows, and panes on a remote host — with n
 agent, daemon, cloud relay, or companion service on the server. All it needs is a
 standard SSH daemon and tmux.
 
+- Website: https://telemux.vercel.app
+- Video tour (1:54): https://telemux.vercel.app/#tour
+
 ## Focus: tmux over SSH
 
 - Connect to an explicitly saved SSH target (IP address or DNS hostname).
