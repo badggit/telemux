@@ -1,0 +1,760 @@
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/assets/fonts/MartianMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/AtkinsonHyperlegibleNext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #eef4ef;
+  --paper-deep: #e1ebe4;
+  --ink: #0d2620;
+  --muted: #46605a;
+  --teal: #175c4a;
+  --teal-deep: #0f4637;
+  --mint: #88d6bb;
+  --night: #0f1512;
+  --line: #b9cfc4;
+  --warn: #9b2c2c;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --bar: 2.5rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --measure: 38rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  font-stretch: 87.5%;
+}
+
+/* Type scale: perfect fourth from 17px body. */
+.display {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-stretch: 112.5%;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2.display {
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  max-width: 20ch;
+}
+
+h3 {
+  font-family: var(--mono);
+  font-stretch: 100%;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Splash: shown for a moment on load, never blocks reading; pure CSS so it also ends without JS. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: var(--teal);
+  pointer-events: none;
+  animation: splash-out 0.5s ease-in 0.45s forwards;
+}
+
+.splash img {
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+  animation: splash-icon 0.5s ease-in 0.45s forwards;
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes splash-icon {
+  to {
+    transform: translateY(1.5rem) scale(0.9);
+  }
+}
+
+/* Header */
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 1.25rem var(--gutter);
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.7rem;
+  align-items: center;
+  justify-self: start;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand img {
+  border-radius: 10px;
+}
+
+.top-get {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 7vw, 6rem);
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6.6vw, 5.6rem);
+}
+
+.lead {
+  margin-top: 1.75rem;
+  max-width: var(--measure);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.35rem;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--teal);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button.primary {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.button.primary:hover {
+  background: var(--teal-deep);
+}
+
+.button.quiet {
+  color: var(--teal);
+}
+
+.button.quiet:hover {
+  background: var(--paper-deep);
+}
+
+.button.big {
+  font-size: 1rem;
+  padding: 1.1rem 1.6rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 2.25rem;
+  margin: 2.25rem 0 0;
+}
+
+.facts dt,
+.release dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.facts dd,
+.release dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--mono);
+  font-stretch: 87.5%;
+  font-size: 0.95rem;
+}
+
+.hero-phone {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 22rem);
+}
+
+.phone {
+  padding: 0.65rem;
+  border-radius: 2.2rem;
+  background: var(--night);
+  box-shadow: 0 0 0 1px #2c3330, 0 40px 80px -30px rgb(13 38 32 / 0.55);
+  transform: rotate(2.5deg);
+}
+
+.phone img {
+  border-radius: 1.6rem;
+}
+
+/* Sections are the "windows" of the tmux session in the status bar. */
+.window {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.window > h2 {
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+/* Tour: video and chapters as two tmux panes split by a border line. */
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr);
+  gap: 2px;
+  background: var(--teal);
+  border: 2px solid var(--teal);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pane {
+  background: var(--night);
+}
+
+.pane-video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.chapters ol {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0;
+}
+
+.chapters button {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  width: 100%;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  background: none;
+  color: #c9d6cf;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chapters button:hover {
+  color: #fff;
+  background: #1b231f;
+}
+
+.chapters button[aria-current="true"] {
+  color: var(--night);
+  background: var(--mint);
+}
+
+.chapters time {
+  font-family: var(--mono);
+  font-stretch: 87.5%;
+  font-size: 0.85rem;
+  padding-top: 0.12rem;
+}
+
+/* Setup steps: a real sequence, so the numbers carry meaning. */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 2rem);
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.steps img {
+  border-radius: 1rem;
+  border: 5px solid var(--night);
+  margin-bottom: 0.6rem;
+}
+
+.steps h3::before {
+  content: counter(step) ". ";
+  color: var(--teal);
+}
+
+.steps li > div {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* Input: a working replica of the keys bar. */
+.input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.keys-demo {
+  background: var(--night);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.key {
+  min-height: 3rem;
+  border: 1px solid #34403b;
+  border-radius: 6px;
+  background: #1b231f;
+  color: #dee4df;
+  font-family: var(--mono);
+  font-stretch: 75%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.key:hover {
+  background: #26302b;
+}
+
+.key:active {
+  background: var(--teal);
+}
+
+.key.q {
+  color: var(--mint);
+}
+
+.key[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--night);
+  border-color: var(--mint);
+}
+
+.key-info {
+  display: block;
+  margin-top: 1rem;
+  min-height: 3.2em;
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid #34403b;
+  color: #c9d6cf;
+  font-family: var(--mono);
+  font-stretch: 87.5%;
+  font-size: 0.85rem;
+}
+
+.key-info::before {
+  content: "$ ";
+  color: var(--mint);
+}
+
+.input-copy {
+  display: grid;
+  gap: 1.1rem;
+  max-width: var(--measure);
+  font-size: 1.1rem;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.themes img {
+  border-radius: 0.8rem;
+  border: 4px solid var(--night);
+}
+
+/* Security ledger. */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.ledger-col {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.ledger-col + .ledger-col {
+  border-left: 2px solid var(--ink);
+}
+
+.ledger ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+}
+
+.ledger li::before {
+  content: "\2713";
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.never li::before {
+  content: "\2715";
+  color: var(--warn);
+}
+
+.ledger-note {
+  margin-top: 1.75rem;
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+/* Download. */
+.get {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.release {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.sha dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.sha code {
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+
+.copy {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--teal);
+  border-radius: 4px;
+  background: none;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.install {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 1rem;
+  font-size: 1.08rem;
+  max-width: var(--measure);
+}
+
+.install li::marker {
+  font-family: var(--mono);
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.foot {
+  display: grid;
+  gap: 0.3rem;
+  padding: 2.5rem var(--gutter) 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 82rem;
+  margin: 0 auto;
+}
+
+/* The tmux status line: the page's navigation, fixed to the bottom like in tmux. */
+.tmux {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  height: calc(var(--bar) + env(safe-area-inset-bottom));
+  padding: 0 0.75rem env(safe-area-inset-bottom);
+  background: var(--teal);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-stretch: 87.5%;
+  font-size: 0.82rem;
+}
+
+.tmux a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tmux-session {
+  padding-right: 0.9rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.tmux-windows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tmux-windows a {
+  display: block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.tmux-windows a:hover {
+  background: var(--teal-deep);
+}
+
+.tmux-windows a[aria-current="true"] {
+  background: var(--mint);
+  color: var(--night);
+  font-weight: 700;
+}
+
+.tmux-windows a[aria-current="true"]::after {
+  content: "*";
+}
+
+.tmux-clock {
+  padding-left: 0.9rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(13rem, 42vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+  }
+
+  .steps li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .input-grid,
+  .get {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-phone {
+    width: min(70%, 18rem);
+  }
+
+  .tour {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .keys {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .actions {
+    grid-auto-flow: row;
+  }
+
+  .button {
+    text-align: center;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, auto);
+    gap: 1.25rem 2rem;
+  }
+
+  .ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ledger-col + .ledger-col {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-auto-columns: 70vw;
+  }
+
+  /* All five windows must fit on a phone, so the session name and clock give way. */
+  .tmux-clock,
+  .tmux-session {
+    display: none;
+  }
+
+  .tmux-windows {
+    gap: 0;
+  }
+
+  .tmux-windows a {
+    padding: 0.25rem 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .splash {
+    display: none;
+  }
+
+  .phone {
+    transform: none;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* File names must not break at their hyphens. */
+.nowrap {
+  white-space: nowrap;
+}
